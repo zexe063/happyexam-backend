@@ -15,7 +15,7 @@ import reportQuestionRouter from "./route/reportQuestionRoute.js";
 import courseRouter from "./route/courseRoute.js";
 import userRouter from "./route/userRoute.js";
 import noteRouter from "./route/noteRoute.js";
-import mindMapsRouter from "./route/mindMapsRoute.js";
+import mindmapsRouter from "./route/mindmapsRoute.js";
 import { forceUpdate } from "./middleware/forceUpdate.middleware.js";
 import v1Router from "./route/v1/index.js";
 
@@ -50,7 +50,7 @@ server.use("/level", forceUpdate, levelRouter);
 server.use("/question", forceUpdate, questionRouter);
 server.use("/reportquestion", forceUpdate, reportQuestionRouter);
 server.use("/notes", forceUpdate, noteRouter);
-server.use("/mindmaps", forceUpdate, mindMapsRouter);
+server.use("/mindmaps", forceUpdate, mindmapsRouter);
 server.use("/v1", v1Router)
 
  

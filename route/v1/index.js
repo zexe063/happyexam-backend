@@ -10,7 +10,7 @@ import reportQuestionRouter from "./reportQuestion.route.js";
 import courseRouter from "./course.route.js";
 import userRouter from "./user.route.js";
 import noteRouter from "./notes.route.js";
-import mindMapsRouter from "./mindMaps.route.js";
+import mindmapsRouter from "./mindmaps.route.js";
 
 
 v1Router.use('/user', userRouter)
@@ -22,7 +22,7 @@ v1Router.use("/level", levelRouter);
 v1Router.use("/question", questionRouter);
 v1Router.use("/reportquestion", reportQuestionRouter);
 v1Router.use("/notes", noteRouter);
-v1Router.use("/mindmaps", mindMapsRouter)
+v1Router.use("/mindmaps", mindmapsRouter)
 
 
 export default v1Router;

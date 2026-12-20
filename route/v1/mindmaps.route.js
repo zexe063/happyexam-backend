@@ -1,7 +1,7 @@
 import express from "express";
-const mindMapsRouter  = express.Router();
+const mindmapsRouter  = express.Router();
 import { getMindmaps } from "../../controller/mindmaps.controller.js";
 
-mindMapsRouter.get("/", getMindmaps);
+mindmapsRouter.get("/", getMindmaps);
 
-export default mindMapsRouter;
+export default mindmapsRouter;
