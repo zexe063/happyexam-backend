@@ -1,13 +1,9 @@
 
+import classModel from "../schema/class.schema.js";
+import subjectModel from "../schema/subject.schema.js";
 
 
-
-const e = require("express");
-const { classModel } = require("../schema/classSchema");
-const {subjectModel} =  require("../schema/subjectSchema");
-
-
-const getSubject = async(req,res)=>{
+export const getSubject = async(req,res)=>{
    try{
     const  {class_name} = req.params;
 
@@ -30,40 +26,51 @@ const getSubject = async(req,res)=>{
 }
 
 
- const createSubject = async(req,res)=>{
+ export const createSubject = async(req,res)=>{
 
     try{
-        const  {class_name} = req.params;
-  const classId = await classModel.findOne({class_name:class_name});
+   const  {class_name} = req.params;
+   
+  const classId = await classModel
+  .findOne({class_name:class_name}).
+  lean()
 
-if(!classId) return res.status("401").json({success:false, message:"invalud class-name"})
+if(!classId) return res.status("401").json({
+   success:false, 
+   message:"invalud class-name"
+})
 
 const data = req.body.map((item)=>  ({...item ,["classId"]:classId._id,["class_name"]:classId.class_name}));
 
 const newSubjectData = await subjectModel.insertMany(data);
-if(!newSubjectData) return res.status(401). json({success:false, message:"Something went wrong"})
+if(!newSubjectData) return res.status(401). json({
+   success:false,
+   message:"Something went wrong"
+})
 
  const subjectId  =  newSubjectData.map((subject)=>subject._id);
-
-
 const updateClass= await  classModel.findByIdAndUpdate(classId._id,
     {$push:{
         subject:{
             $each:subjectId
         }
-    }},
-    {new:true});
+    }
+     },
 
- res.json({success:true, result:newSubjectData});
+    {new:true}
+   );
+
+ res.json({
+   success:true,
+   result:newSubjectData
+});
 
     }
-    catch(Error){
-           res.status(500).json({success:false, message:"Server Error please try again later"})
+    catch(error){
+           res.status(500).json({
+            success:false, 
+            message:"Server Error please try again later"
+         })
     }
-
  }
 
-
- 
-
- module.exports = {getSubject,createSubject}

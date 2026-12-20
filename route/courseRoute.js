@@ -1,9 +1,8 @@
 
 
-const express = require("express");
+import express from "express"
 const courseRouter = express.Router();
-const { getCourse } = require("../controller/courseController");
+import {getCourse} from "../controller/course.controller.js"
 
 courseRouter.get("/:classId", getCourse);
-
-module.exports = courseRouter;
+export default courseRouter;

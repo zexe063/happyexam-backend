@@ -1,8 +1,4 @@
-
-
-const { request } = require("express");
-const mongoose = require("mongoose");
-
+import mongoose from "mongoose";
 
 const questionSchema = new mongoose.Schema({
 
@@ -101,4 +97,5 @@ required:true
      
 },{timestamps:true});
 
-exports.questionModel = mongoose.model("question", questionSchema);
+const questionModel = mongoose.model("question", questionSchema);
+export default questionModel;

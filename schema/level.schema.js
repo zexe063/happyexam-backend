@@ -1,6 +1,4 @@
-
-
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
 
 const  levelSchema =  new mongoose.Schema({
     chapter_name:{
@@ -40,4 +38,5 @@ const  levelSchema =  new mongoose.Schema({
 
 },{timestamps:true});
 
-exports.levelModel = mongoose.model("level", levelSchema);
+const levelModel = mongoose.model("level", levelSchema);
+export default levelModel;

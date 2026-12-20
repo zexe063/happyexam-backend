@@ -1,8 +1,7 @@
-const express = require("express")
+import express from "express"
 const noteRouter  = express.Router();
-const {getNotes, createNotes} = require("../controller/noteController")
+ import {getNotes} from "../controller/notes.controller.js"
 
 noteRouter.get("/", getNotes);
-noteRouter.post("/", createNotes);
 
-module.exports = noteRouter;
+export default noteRouter;

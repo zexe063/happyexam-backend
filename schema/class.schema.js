@@ -1,8 +1,6 @@
 
 
-const mongoose = require("mongoose");
-
-
+import mongoose from "mongoose";
 
 const classSchema = new mongoose.Schema({
     class_name:{
@@ -17,4 +15,5 @@ const classSchema = new mongoose.Schema({
 
 
 
-exports.classModel =  mongoose.model("class", classSchema);
+const classModel =  mongoose.model("class", classSchema);
+export default classModel;

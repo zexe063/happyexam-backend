@@ -1,11 +1,8 @@
-
-
-const express = require("express");
+import express from "express"
 const reportQuestionRouter = express.Router();
-const {getReportQuestion , createReportQuestion} = require("../controller/reportQuestionController");
+import {getReportQuestion , createReportQuestion} from "../controller/reportQuestion.controller.js";
 
 reportQuestionRouter.get("/", getReportQuestion)
 reportQuestionRouter.post("/", createReportQuestion);
 
- module.exports = reportQuestionRouter;
-
+export default reportQuestionRouter;

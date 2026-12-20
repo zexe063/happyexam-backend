@@ -1,13 +1,11 @@
 
 
-
-const { json } = require("express");
-const  {chapterModel} = require("../schema/chapterSchema");
-const { classModel } = require("../schema/classSchema");
-const { subjectModel } = require("../schema/subjectSchema");
+import chapterModel from "../schema/chapter.schema.js";
+import classModel from "../schema/class.schema.js";
+import subjectModel from "../schema/subject.schema.js";
 
 
-const getChapter = async(req,res)=>{
+export const getChapter = async(req,res)=>{
     try{
     const {class_name, subject_name} = req.params;
     const getChapterData = await classModel.aggregate([
@@ -64,28 +62,31 @@ const getChapter = async(req,res)=>{
                 newRoot:"$chapterData"
             }
            }
-        
-        
     ])
 
-    if(!getChapterData || !getChapterData.length) return res.status(401).json({success:false, message: "class || subject is invalid"});
+    if(!getChapterData || !getChapterData.length) return res.status(401).json({
+        success:false,
+        message: "class || subject is invalid"
+    });
 
-    res.json({success:true, result:getChapterData})
+   res.status(200).json({
+    success:true,
+    result:getChapterData
+ });
 
     }
     catch(err){
-   res.status(500).json({success:false, message:"Server Error please try again later"})
+
+    res.status(500).json({
+        success:false,
+        message:"Server Error please try again later"
+        })
     }
-
-
 }
 
+ export const createChapter =async(req,res)=>{
 
-
-
-
-const createChapter =async(req,res)=>{
-const{class_name, subject_name} = req.params;
+    const{class_name, subject_name} = req.params;
  
 try{
     const subjectId =  await classModel.aggregate([
@@ -133,13 +134,15 @@ try{
  
 
      
-    
     if(!subjectId || !subjectId.length) return res.json({success:false, message:" class || subject is invalid"}) 
        
      const data = req.body.map((item)=>({...item, ["subjectId"]:subjectId[0]?._id, ["subject_name"]:subjectId[0]?.subject_name}));
 
      const newchapterData  = await chapterModel.insertMany(data);
-      if(!newchapterData) return res.status(401).json({success:false, result:newchapterData});
+      if(!newchapterData) return  res.status(401).json({
+        success:false,
+        result:newchapterData
+        });
 
      const chapterId = newchapterData.map((chapter)=>chapter._id);
      const updateSubject = await subjectModel.findByIdAndUpdate(subjectId[0]._id,{
@@ -149,15 +152,18 @@ try{
             }
         }
      },{new:true});
-      res.json({success:true, result:newchapterData});
 
+      res.status(200).json({
+        success:true,
+        result:newchapterData
+    });
 }
 catch(err){
-    res.status(500).json({success:false, message:"Server Error please try again later"})
+       res.status(500).json({
+        success:false,
+        message:"Server Error please try again later"
+    })
+}
 }
 
-}
 
-
-
-module.exports = {getChapter, createChapter};

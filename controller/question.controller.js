@@ -1,11 +1,10 @@
 
+import classModel from "../schema/class.schema.js";
+import levelModel from "../schema/level.schema.js";
+import questionModel from "../schema/question.schema.js";
 
 
-const { classModel } = require("../schema/classSchema");
-const{levelModel} = require("../schema/levelSchema");
-const {questionModel} = require("../schema/questionSchema");
-
-const getQuestion = async(req,res)=>{
+export const getQuestion = async(req,res)=>{
     try{
     const { class_name, subject_name, chapter_number,level_number} =  req.params;
 
@@ -99,22 +98,30 @@ const getQuestion = async(req,res)=>{
     ])
    
     
-    if(!getQuestionData || !getQuestionData.length) return res.status(401).json({success:false, message:"class-name || subject-name || chapter-number || level-name is invalid"});
-    res.json({success:true, result:getQuestionData});
+    if(!getQuestionData || !getQuestionData.length) return res.status(401).json({
+        success:false, 
+        message:"class-name || subject-name || chapter-number || level-name is invalid"
+    });
+    res.json({
+        success:true,
+        result:getQuestionData
+    });
 }
 catch(err){
-      res.status(500).json({success:false, message:"Server Error please try again later"})
+      res.status(500).json({
+        success:false,
+        message:"Server Error please try again later"
+    })
 }
+
 }
 
 // HERE THE CREATEQUETSION
 
-const createQuestion = async(req,res)=>{
+export const createQuestion = async(req,res)=>{
 
     try{
-    
 
-         
     const { class_name, subject_name, chapter_number,level_number} =  req.params;
    
     const levelId= await classModel.aggregate([
@@ -193,13 +200,19 @@ const createQuestion = async(req,res)=>{
             }
         }
     ])
-    if(!levelId || !levelId.length) return res.status(401).json({success:false, message:"class-name || subject-name || chapter-number || level_name is invalid"});
+    if(!levelId || !levelId.length) return res.status(401).json({
+        success:false, 
+        message:"class-name || subject-name || chapter-number || level_name is invalid"
+    });
 
 
 const data = req.body.map((item)=>({...item, ["levelId"]:levelId[0]?._id, ["level_number"]:levelId[0]?.level_number}));
 
 const newQuetsionData  = await questionModel.insertMany(data);
- if(!newQuetsionData) return res.status(401).json({success:false, message:"Something went wrong"});
+ if(!newQuetsionData) return res.status(401).json({
+    success:false,
+    message:"Something went wrong"
+});
 
 const questionId = newQuetsionData.map((question)=>question?._id);
 
@@ -209,35 +222,44 @@ const updateLevel =await levelModel.findByIdAndUpdate(levelId[0]?._id, {
             $each:questionId
         }
     }
-},{new:true});
+},
+{new:true}
+);
 
- res.json({success:true, result:newQuetsionData});
+ res.json({
+    success:true,
+    result:newQuetsionData
+});
     
 }catch(err){
-   res.status(500).json({success:false, message:"Server Error please try again later"})
+   res.status(500).json({
+    success:false, 
+    message:"Server Error please try again later"
+})
+
+}
+
 }
 
 
-}
-
-
-const deleteQuestion = async(req,res)=>{
+export const deleteQuestion = async(req,res)=>{
     
     try{
-      
-       
-
         const levelmode = await levelModel.findByIdAndUpdate(req.body.levelId,{question:[]},{new:true})
         const deleteQuestionData = await  questionModel.deleteMany({_id:{$in:req.body.questionId}})
         
-         res.json(deleteQuestion)
+         res.sta(200).json({
+            success:true,
+            result:deleteQuestionData
+        })
     }
      catch(err){
-     res.status(500).json({success:false, message:"Server Error please try again later"})
+     res.status(500).json({
+        success:false,
+         message:"Server Error please try again later"
+        })
      }
 }
-
-module.exports={getQuestion,createQuestion, deleteQuestion}
 
 
 
