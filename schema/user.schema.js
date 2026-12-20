@@ -74,7 +74,7 @@ first_name:{
      hearts:{
         type:Number,
         min:0,
-        max:0,
+        max:5,
         default:0,
        required:true
     },

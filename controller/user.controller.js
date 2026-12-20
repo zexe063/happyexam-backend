@@ -166,7 +166,6 @@ export const createUser = async(req,res)=>{
    
    }
    catch(err){
-     
       res.status(500).json({
         success:false,
         message:"Server Error. please try again later"
