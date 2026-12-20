@@ -1,13 +1,11 @@
-
-
-const express = require("express");
+import express from "express"
 const questionRouter = express.Router();
-
-const {getQuestion, createQuestion, deleteQuestion} = require("../controller/questionController");
+import {getQuestion, createQuestion, deleteQuestion} from "../controller/question.controller.js";
 
 
 questionRouter.get("/:class_name/:subject_name/:chapter_number/:level_number",getQuestion);
 questionRouter.post("/:class_name/:subject_name/:chapter_number/:level_number", createQuestion);
 questionRouter.delete("/", deleteQuestion);
 
- module.exports =questionRouter;
+
+export default questionRouter;

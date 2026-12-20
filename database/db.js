@@ -1,10 +1,6 @@
+import mongoose from "mongoose";
 
-const mongoose = require("mongoose");
-
-
-
-  
-async function db(req,res){
+ async function databaseConnection(req,res){
  try{
 
   const databaseEstablished = await  mongoose.connect(process.env.MONGOOSE, {
@@ -25,4 +21,4 @@ console.log(err);
  
 }
 
- module.exports = db;
+export default databaseConnection

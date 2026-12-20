@@ -1,9 +1,10 @@
 
-
-const express = require("express");
+import express from "express"
 const  levelRouter = express.Router();
-const {getLevel, createLevel } = require("../controller/levelController");
+import {getLevel, createLevel} from "../controller/level.controller.js";
 
 levelRouter.get("/:class_name/:subject_name/:chapter_number", getLevel)
   levelRouter.post("/:class_name/:subject_name/:chapter_number", createLevel)
-module.exports = levelRouter;
+
+
+  export default levelRouter;

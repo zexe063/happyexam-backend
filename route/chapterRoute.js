@@ -1,13 +1,11 @@
 
-
-const express = require("express");
+import express from "express"
 const chapterRouter =  express.Router();
-const {getChapter, createChapter, updateChapter} = require("../controller/chaptercontroller");
+import { getChapter, createChapter} from "../controller/chapter.controller.js";
 
 
 chapterRouter.get("/:class_name/:subject_name", getChapter)
- chapterRouter.post("/:class_name/:subject_name",createChapter);
+chapterRouter.post("/:class_name/:subject_name",createChapter);
 
 
-
-  module.exports  = chapterRouter;
+export default chapterRouter;

@@ -1,10 +1,9 @@
 
-const express = require("express");
+import express from "express"
 const classRouter = express.Router();
-const {getClass,createClass} = require("../controller/classController")
+import {getClass, createClass} from "../controller/class.controller.js";
 
 classRouter.get("/",getClass);
 classRouter.post("/",createClass);
 
-
-module.exports = classRouter;
+export default classRouter;

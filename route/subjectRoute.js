@@ -1,10 +1,8 @@
-
-
-
-const express = require("express");
+import express from "express"
 const subjectRouter = express.Router();
-const {getSubject,createSubject} = require("../controller/subjectController");
+import {getSubject,createSubject} from "../controller/subject.controller.js";
 
 subjectRouter.get("/:class_name", getSubject);
 subjectRouter.post("/:class_name", createSubject);
-module.exports = subjectRouter;
+
+export default subjectRouter;

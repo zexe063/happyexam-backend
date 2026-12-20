@@ -1,9 +1,4 @@
-
-
-const mongoose = require("mongoose");
-
-
-
+import mongoose from "mongoose";
 
 const subjectSchema = new mongoose.Schema({
     class_name:{
@@ -32,11 +27,12 @@ const subjectSchema = new mongoose.Schema({
     chapter:[{
         type:mongoose.Schema.Types.ObjectId,
         ref:"chapter"
-    }]
-
-    
-        
-
+    }],
+    isSubAvailable:{
+       type:Boolean,
+       default:false
+    }
 },{timestamps:true})
 
-exports.subjectModel = mongoose.model("subject", subjectSchema);
+const subjectModel = mongoose.model("subject", subjectSchema);
+export default subjectModel;

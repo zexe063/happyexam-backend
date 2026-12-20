@@ -1,6 +1,4 @@
-
-const mongoose =require('mongoose');
-
+import mongoose from "mongoose";
 
 const userSchema =   mongoose.Schema({
 first_name:{
@@ -35,6 +33,13 @@ first_name:{
         required:true
        }
     },
+    
+    isAdmin:{
+     type:Boolean,
+     default:false,
+     select:false
+    },
+
     userPreference:{
         _id:false,
          language:{
@@ -68,7 +73,9 @@ first_name:{
     },
      hearts:{
         type:Number,
-        min:[0, "Heart alwasy greater than 0"],
+        min:0,
+        max:0,
+        default:0,
        required:true
     },
     HEP:{
@@ -91,14 +98,14 @@ required:true
     courseCompleted:{
         type:Array,
         required:true,
-        default:[],
-        select:false
+        default:[]
     },
     
     isPremium:{
         type:Boolean,
         required:true
     },
+
     premium_expires_at:{
        type:Date,
        default:null
@@ -107,4 +114,5 @@ required:true
     
 },{timestamps:true})
 
-exports.userModel =  mongoose.model('user', userSchema)
+const userModel =  mongoose.model('user', userSchema)
+export default userModel;

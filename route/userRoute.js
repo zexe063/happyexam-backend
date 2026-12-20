@@ -1,11 +1,8 @@
-
-
-
-const express =require('express');
-
-const {loginLimiter, signupLimiter, changePasswordLimiter} = require("../middleware/rateLimiter")
-const { getUser, verifyUser, createUser, ProgressEvent, revenueCatPayment, userProfile, userPassword, progressEvent, deleteUser} = require('../controller/userController');
+import express from "express";
 const userRouter = express.Router();
+import {loginLimiter, signupLimiter, changePasswordLimiter}  from "../middleware/rate.middleware.js";
+import { getUser, verifyUser, createUser, progressEvent, revenueCatPayment, userProfile, userPassword, deleteUser}  from '../controller/user.controller.js';
+
 
  userRouter.get("/verify", verifyUser);
  userRouter.post("/login", loginLimiter, getUser)
@@ -16,4 +13,5 @@ const userRouter = express.Router();
  userRouter.put("/password", changePasswordLimiter, userPassword)
  userRouter.delete("/delete", deleteUser);
 
-module.exports = userRouter;
+
+ export default userRouter;

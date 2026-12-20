@@ -1,6 +1,4 @@
-
-
-const  mongoose = require("mongoose");
+import mongoose from "mongoose";
 
  const reportQuestionSchema =  mongoose.Schema({
    userId:{
@@ -30,4 +28,6 @@ const  mongoose = require("mongoose");
 
  })
 
- exports.reportQuestionModel =  mongoose.model("reportQuestion", reportQuestionSchema)
+ 
+ const reportQuestionModel =  mongoose.model("reportQuestion", reportQuestionSchema)
+ export default reportQuestionModel;

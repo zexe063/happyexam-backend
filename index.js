@@ -1,22 +1,24 @@
 
-
-const express= require("express");
+import "dotenv/config"
+import express from "express"
 const server =  new express()
-require('dotenv').config()
-const db = require("./database/db")
-const classRouter = require("./route/classRoute");
-const subjectRouter = require("./route/subjectRoute");
-const chapterRouter =require("./route/chapterRoute");
-const levelRouter = require("./route/levelRoute");
-const questionRouter = require("./route/questionRoute");
-const reportQuestionRouter = require("./route/reportQuestionRoute");
-const courseRouter = require("./route/courseRoute")
-const userRouter = require("./route/userRoute")
-const noteRouter = require("./route/noteRoute");
-const cookieParse = require("cookie-parser");
-const jwt = require("jsonwebtoken");
-const dns = require("dns");
-const cors = require("cors");
+import cookieParse from "cookie-parser";
+import cors from "cors"
+
+import databaseConnection  from "./database/db.js";
+import classRouter from "./route/classRoute.js";
+import subjectRouter from "./route/subjectRoute.js";
+import chapterRouter from "./route/chapterRoute.js";
+import levelRouter from "./route/levelRoute.js";
+import questionRouter from "./route/questionRoute.js";
+import reportQuestionRouter from "./route/reportQuestionRoute.js";
+import courseRouter from "./route/courseRoute.js";
+import userRouter from "./route/userRoute.js";
+import noteRouter from "./route/noteRoute.js";
+import mindmapsRouter from "./route/mindmapsRoute.js";
+import { forceUpdate } from "./middleware/forceUpdate.middleware.js";
+import v1Router from "./route/v1/index.js";
+
 
 const corsOption = {
  origin:"https://www.happyexam.in",
@@ -27,27 +29,29 @@ const corsOption = {
 
 
 // database connection call//
-db()
+databaseConnection();
 
 
 server.use(express.json());
 server.use(cors(corsOption))
 server.use(cookieParse())
 server.get("/", (req,res)=>{
-    res.send("hello production happydxa")
+    res.send("hello production happyexam")
    })
 
 
 
-server.use('/user', userRouter)
-server.use("/class", classRouter);
-server.use("/subject", subjectRouter);
-server.use("/course", courseRouter);
-server.use("/chapter", chapterRouter);
-server.use("/level", levelRouter);
-server.use("/question", questionRouter);
-server.use("/reportquestion", reportQuestionRouter);
-server.use("/notes", noteRouter);
+server.use('/user', forceUpdate, userRouter)
+server.use("/class", forceUpdate, classRouter);
+server.use("/subject", forceUpdate, subjectRouter);
+server.use("/course", forceUpdate, courseRouter);
+server.use("/chapter", forceUpdate, chapterRouter);
+server.use("/level", forceUpdate, levelRouter);
+server.use("/question", forceUpdate, questionRouter);
+server.use("/reportquestion", forceUpdate, reportQuestionRouter);
+server.use("/notes", forceUpdate, noteRouter);
+server.use("/mindmaps", forceUpdate, mindmapsRouter);
+server.use("/v1", v1Router)
 
  
 
